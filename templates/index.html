@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXON AI | Engineering Manual Assistant</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">N</div>
+            <div>
+                <h2>NEXON AI</h2>
+                <span>ENGINEERING INTELLIGENCE</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <p class="sidebar-label">WORKSPACE</p>
+
+            <a href="#" class="nav-item active">
+                <span>▦</span> Manual Assistant
+            </a>
+
+            <a href="#conflictPanel" class="nav-item">
+                <span>⚠</span> Conflict Detector
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="status-indicator"></div>
+            <div>
+                <strong>System Status</strong>
+                <small>AI Assistant Ready</small>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Engineering Manual Assistant</h1>
+                <p>Ask questions and analyse your engineering documents.</p>
+            </div>
+
+            <div class="topbar-badge">
+                <span class="online-dot"></span>
+                AI SYSTEM ONLINE
+            </div>
+        </header>
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <div>
+                <span class="eyebrow">SMART DOCUMENT INTELLIGENCE</span>
+                <h2>Your Engineering Knowledge Assistant</h2>
+                <p>
+                    Upload engineering manuals, retrieve accurate information,
+                    and identify conflicting technical requirements.
+                </p>
+            </div>
+
+            <div class="welcome-icon">✦</div>
+        </section>
+
+        <!-- Upload Section -->
+        <section class="content-card upload-card">
+
+            <div class="section-heading">
+                <div class="heading-icon">↑</div>
+                <div>
+                    <h3>Upload Engineering Manual</h3>
+                    <p>Upload a PDF document to begin analysing its contents.</p>
+                </div>
+            </div>
+
+            <form id="uploadForm">
+
+                <label for="pdfFile" class="upload-area">
+                    <div class="upload-icon">PDF</div>
+                    <h4>Choose your engineering PDF</h4>
+                    <p>Click here to select a PDF file</p>
+                    <span>PDF files only · Maximum size 25 MB</span>
+
+                    <input
+                        type="file"
+                        id="pdfFile"
+                        name="file"
+                        accept=".pdf,application/pdf"
+                        required
+                    >
+                </label>
+
+                <button
+                    type="submit"
+                    id="uploadButton"
+                    class="primary-button"
+                >
+                    Upload & Process PDF
+                </button>
+
+            </form>
+
+            <div id="uploadStatus" class="status-message"></div>
+
+        </section>
+
+        <!-- Chat Section -->
+        <section class="content-card chat-card">
+
+            <div class="section-heading">
+                <div class="heading-icon">✦</div>
+                <div>
+                    <h3>Ask Your Manual</h3>
+                    <p>Get answers grounded in your uploaded documents.</p>
+                </div>
+            </div>
+
+            <div id="chatBox" class="chat-box">
+
+                <div class="message assistant-message">
+                    <div class="message-avatar">N</div>
+                    <div class="message-content">
+                        <strong>NEXON AI Assistant</strong>
+                        <p>
+                            Hello! Upload an engineering PDF and ask me
+                            questions about its technical specifications.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <form id="questionForm" class="question-form">
+
+                <input
+                    type="text"
+                    id="questionInput"
+                    placeholder="Ask a question about your engineering manual..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    id="askButton"
+                    class="primary-button"
+                >
+                    Ask AI →
+                </button>
+
+            </form>
+
+            <p class="input-hint">
+                Answers should be verified by a qualified engineering professional.
+            </p>
+
+        </section>
+
+        <!-- Conflict Detector -->
+        <section id="conflictPanel" class="content-card conflict-card">
+
+            <div class="section-heading">
+                <div class="heading-icon warning-icon">!</div>
+                <div>
+                    <h3>Engineering Rule Conflict Detector</h3>
+                    <p>
+                        Identify potentially conflicting requirements
+                        across manuals in the selected project.
+                    </p>
+                </div>
+            </div>
+
+            <div class="conflict-info">
+                <div class="conflict-symbol">⚠</div>
+
+                <div>
+                    <strong>Intelligent conflict analysis</strong>
+                    <p>
+                        Compare engineering specifications, material grades,
+                        dimensions and technical requirements across documents.
+                    </p>
+                </div>
+            </div>
+
+            <button
+                type="button"
+                id="detectConflictButton"
+                class="primary-button"
+            >
+                Scan for Engineering Conflicts
+            </button>
+
+            <div
+                id="conflictResult"
+                class="conflict-result"
+                aria-live="polite"
+            >
+                <p>
+                    Upload your engineering manual and click the scan button to begin.
+                </p>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <p>© 2027 NEXON AI · Smart Engineering Manual Assistant</p>
+            <p>AI-powered document intelligence</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

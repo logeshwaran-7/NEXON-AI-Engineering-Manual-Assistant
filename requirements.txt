@@ -1,0 +1,6 @@
+
+Flask
+PyMuPDF
+google-genai
+chromadb
+python-dotenv
